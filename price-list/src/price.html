@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Прайс услуг — Центр йоги и аюрведы Доктора Кальяра</title>
+<link rel="stylesheet" href="fonts/f.css">
+<style>
+  @page { size: 210mm 297mm; margin: 0; }
+  :root{
+    --green:#1E3B32; --green2:#2A4C40; --cream:#F7F2E8; --paper:#FBF8F2; --sand:#EDE3D1; --line:#DCCFB8;
+    --terra:#A8674A; --gold:#C2A06A; --gold2:#D9BE8C; --ink:#22312B; --muted:#6B746E;
+    --cur:"฿";
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;font-family:Manrope,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:var(--paper);padding:20mm 18mm 18mm}
+  .page:last-child{page-break-after:auto}
+  .page::before{content:"";position:absolute;inset:7mm;border:0.6pt solid var(--line);pointer-events:none}
+  .serif{font-family:'Cormorant Garamond',serif}
+
+  /* running header / footer */
+  .rh{position:absolute;left:18mm;right:18mm;top:11mm;display:flex;justify-content:space-between;align-items:center;font:600 6.6pt Manrope;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);background:var(--paper);padding:0 2mm}
+  .rh b{color:var(--terra);font-weight:600}
+  .rf{position:absolute;left:18mm;right:18mm;bottom:10.5mm;display:flex;justify-content:space-between;font:600 6.4pt Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);background:var(--paper);padding:0 2mm}
+
+  /* section heading */
+  .sec{display:grid;grid-template-columns:24mm 1fr;align-items:end;gap:2mm;margin:2mm 0 6mm}
+  .sec .no{font:400 50pt/0.8 'Cormorant Garamond';color:var(--gold)}
+  .sec .k{font:600 7pt Manrope;letter-spacing:.24em;text-transform:uppercase;color:var(--terra);margin-bottom:1.2mm}
+  .sec h2{margin:0;font:500 25pt/1 'Cormorant Garamond';color:var(--green)}
+  .sec h2 em{font-style:italic;font-weight:400;color:var(--terra)}
+  .sec .lead{grid-column:2;font-size:8.6pt;color:var(--muted);margin-top:1.6mm;line-height:1.5}
+
+  /* price rows */
+  .list{border-top:0.8pt solid var(--green)}
+  .row{display:grid;grid-template-columns:1fr 26mm 27mm;gap:4mm;align-items:baseline;padding:3.1mm 0 3mm;border-bottom:0.5pt solid var(--line)}
+  .row .n{font:600 9.6pt/1.35 Manrope;color:var(--ink)}
+  .row .d{display:block;font:400 7.9pt/1.45 Manrope;color:var(--muted);margin-top:.8mm}
+  .row .t{font:400 7.8pt Manrope;color:var(--muted);text-align:center;white-space:nowrap}
+  .row .p{text-align:right}
+  .p{font:600 10.6pt/1 Manrope;letter-spacing:.01em;color:var(--green);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+  .no,.toc b{font-feature-settings:"lnum" 1}
+  .p::after{content:" " var(--cur);font-size:.72em;color:var(--terra)}
+  .p.nocur::after{content:none}
+  .thead{display:grid;grid-template-columns:1fr 26mm 27mm;gap:4mm;font:600 6.6pt Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:0 0 2mm}
+  .thead span:nth-child(2){text-align:center}.thead span:nth-child(3){text-align:right}
+
+  /* mentoring */
+  .mt{border-top:0.8pt solid var(--green)}
+  .mrow{display:grid;grid-template-columns:1fr 42mm 42mm;gap:4mm;align-items:center;padding:3.4mm 0;border-bottom:0.5pt solid var(--line)}
+  .mrow .n{font:600 9.8pt Manrope}
+  .mrow .c{text-align:right}
+  .mrow .c .p{font-size:11pt}
+  .mrow .tier{white-space:nowrap;display:flex;justify-content:flex-end;align-items:baseline;gap:2mm;line-height:1.35}
+  .mrow .tier small{font:600 6.4pt Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .mhead{display:grid;grid-template-columns:1fr 42mm 42mm;gap:4mm;font:600 6.6pt Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-bottom:2mm}
+  .mhead span:not(:first-child){text-align:right}
+  .premium{margin-top:7mm;background:var(--green);color:var(--cream);border-radius:3mm;padding:7mm 8mm;position:relative;overflow:hidden}
+  .premium .k{font:600 6.8pt Manrope;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2)}
+  .premium h3{margin:1.5mm 0 1.5mm;font:500 21pt/1.05 'Cormorant Garamond';color:var(--cream)}
+  .premium h3 em{color:var(--gold2);font-style:italic;font-weight:400}
+  .premium p{margin:0;font-size:8.4pt;line-height:1.5;color:rgba(247,242,232,.78);max-width:105mm}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:5mm}
+  .tiers div{border:0.6pt solid rgba(194,160,106,.55);border-radius:2mm;padding:3.4mm 3mm;text-align:center}
+  .tiers small{display:block;font:600 6.2pt Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);margin-bottom:1.4mm}
+  .tiers .p{color:var(--cream);font-size:12.5pt}
+  .tiers .p::after{color:var(--gold2)}
+  .ring{position:absolute;right:-30mm;top:-30mm;width:90mm;height:90mm;opacity:.25}
+
+  /* yoga */
+  .ycols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+  .ycard{background:var(--cream);border:0.6pt solid var(--line);border-radius:3mm;padding:6mm 6mm 4mm}
+  .ycard .dur{font:600 6.8pt Manrope;letter-spacing:.24em;text-transform:uppercase;color:var(--terra)}
+  .ycard h3{margin:1.4mm 0 4mm;font:500 19pt/1 'Cormorant Garamond';color:var(--green)}
+  .single{display:flex;justify-content:space-between;align-items:baseline;padding:2.6mm 0;border-top:0.8pt solid var(--green);border-bottom:0.5pt solid var(--line)}
+  .single span:first-child{font:600 9pt Manrope}
+  .single .p{font-size:13pt}
+  .sub{display:grid;grid-template-columns:1fr auto;align-items:center;padding:2.8mm 0;border-bottom:0.5pt solid var(--line)}
+  .sub:last-child{border-bottom:none}
+  .sub b{font:600 9pt Manrope;display:block}
+  .sub i{font-style:normal;font:400 7.6pt Manrope;color:var(--muted)}
+  .sub .save{display:inline-block;margin-left:1.5mm;font:600 6.6pt Manrope;color:var(--terra);background:rgba(168,103,74,.1);border-radius:6mm;padding:.6mm 2mm;letter-spacing:.04em}
+  .sub .p{font-size:11pt}
+  .best{position:relative}
+  .sub.best{padding-top:5mm}
+  .best::before{content:"выгоднее всего";position:absolute;left:0;top:1.4mm;font:600 5.8pt Manrope;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .yextra{margin-top:7mm}
+
+  /* cover */
+  .cover{background:var(--green);color:var(--cream);padding:0}
+  .cover::before{border-color:rgba(194,160,106,.45)}
+  .cover .in{position:absolute;inset:0;padding:26mm 22mm}
+  .cover .brand{font:600 7.6pt Manrope;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
+  .cover h1{margin:84mm 0 0;font:500 64pt/0.92 'Cormorant Garamond';color:var(--cream)}
+  .cover h1 em{font-style:italic;font-weight:400;color:var(--gold2)}
+  .cover .sub2{margin-top:6mm;font:400 11pt/1.55 Manrope;color:rgba(247,242,232,.8);max-width:120mm}
+  .toc{position:absolute;left:22mm;right:22mm;bottom:40mm;display:grid;grid-template-columns:1fr 1fr;column-gap:12mm;row-gap:2.6mm}
+  .toc div{display:flex;gap:3mm;align-items:baseline;border-bottom:0.5pt solid rgba(194,160,106,.35);padding-bottom:2mm;font:400 9pt Manrope;color:rgba(247,242,232,.88)}
+  .toc b{font:400 13pt 'Cormorant Garamond';color:var(--gold2);min-width:7mm}
+  .cover .foot{position:absolute;left:22mm;right:22mm;bottom:18mm;display:flex;justify-content:space-between;font:600 7pt Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+  .mandala{position:absolute;right:-48mm;top:-40mm;width:190mm;height:190mm;opacity:.2}
+  .badge{position:absolute;right:22mm;top:24mm;font:400 italic 11pt 'Cormorant Garamond';color:var(--gold2)}
+
+  /* back */
+  .back{background:var(--green);color:var(--cream)}
+  .back::before{border-color:rgba(194,160,106,.45)}
+  .back .rh,.back .rf{background:var(--green);color:var(--gold2)}
+  .back .rh b{color:var(--gold2)}
+  .note{margin-top:7mm;padding:4.5mm 5mm;background:var(--cream);border-left:2pt solid var(--terra);border-radius:0 2mm 2mm 0;font-size:7.8pt;line-height:1.55;color:var(--muted)}
+  .note b{color:var(--green)}
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:6mm}
+  .contact div{border:0.6pt solid var(--gold);border-radius:2.5mm;padding:4.5mm 5mm}
+  .contact small{display:block;font:600 6.4pt Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin-bottom:1.2mm}
+  .contact span{font:500 15pt 'Cormorant Garamond';color:var(--green)}
+  .ic{width:9mm;height:9mm;vertical-align:middle;margin-right:2mm}
+  .ic *{fill:none;stroke:var(--gold);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+</style></head>
+<body>
+
+<!-- ========== COVER ========== -->
+<section class="page cover"><div class="in">
+  <svg class="mandala" viewBox="-300 -300 600 600"><g fill="none" stroke="#D9BE8C">
+    <circle r="90" stroke-width="1.6"/><circle r="140" stroke-width="1" stroke-dasharray="3 10"/>
+    <circle r="190" stroke-width="2"/><circle r="240" stroke-width="1" stroke-dasharray="3 10"/><circle r="290" stroke-width="1.6"/>
+    <g id="pet"><path d="M0 -90 C 22 -130 22 -160 0 -188 C -22 -160 -22 -130 0 -90Z" stroke-width="1.4"/></g>
+    <use href="#pet" transform="rotate(30)"/><use href="#pet" transform="rotate(60)"/><use href="#pet" transform="rotate(90)"/>
+    <use href="#pet" transform="rotate(120)"/><use href="#pet" transform="rotate(150)"/><use href="#pet" transform="rotate(180)"/>
+    <use href="#pet" transform="rotate(210)"/><use href="#pet" transform="rotate(240)"/><use href="#pet" transform="rotate(270)"/>
+    <use href="#pet" transform="rotate(300)"/><use href="#pet" transform="rotate(330)"/></g></svg>
+  <div class="brand">Real Yoga · Центр йоги и аюрведы Доктора Кальяра</div>
+  <div class="badge">прайс 2.0</div>
+  <h1>Прайс<br><em>услуг</em></h1>
+  <p class="sub2">Аюрведические консультации, наставничество, классическая йога, аюрведический массаж, процедуры панчакармы и обучение.</p>
+  <div class="toc">
+    <div><b>01</b>Аюрведические консультации</div>
+    <div><b>05</b>Панчакарма</div>
+    <div><b>02</b>Наставничество</div>
+    <div><b>06</b>Маски для лица</div>
+    <div><b>03</b>Классическая йога</div>
+    <div><b>07</b>Экспресс-курсы</div>
+    <div><b>04</b>Аюрведический массаж</div>
+    <div><b>✦</b>Запись и контакты</div>
+  </div>
+  <div class="foot"><span>Цены указаны в тайских батах</span><span>@drkalyar.retreats</span></div>
+</div></section>
+
+<!-- ========== 01 + 02 ========== -->
+<section class="page">
+  <div class="rh"><span>Центр йоги и аюрведы <b>Доктора Кальяра</b></span><span>Прайс 2.0</span></div>
+
+  <div class="sec"><div class="no">01</div><div><div class="k">Индивидуально с доктором</div><h2>Аюрведические <em>консультации</em></h2></div></div>
+  <div class="thead"><span>Услуга</span><span>Время</span><span>Цена</span></div>
+  <div class="list">
+    <div class="row"><div class="n">Консультация и диагностика для восстановления здоровья</div><div class="t">45–60 мин</div><div class="p">4 000</div></div>
+    <div class="row"><div class="n">Семейные отношения</div><div class="t">60 мин</div><div class="p">4 000</div></div>
+    <div class="row"><div class="n">Семейные отношения<span class="d">более глубокие вопросы</span></div><div class="t">от 90 мин</div><div class="p">5 000</div></div>
+    <div class="row"><div class="n">Стресс и психоэмоциональное напряжение</div><div class="t">60 мин</div><div class="p">4 000</div></div>
+    <div class="row"><div class="n">Бессонница и нарушение сна</div><div class="t">60 мин</div><div class="p">4 000</div></div>
+    <div class="row"><div class="n">Моральные вопросы</div><div class="t">60 мин</div><div class="p">4 000</div></div>
+    <div class="row"><div class="n">Сексуальное здоровье (м/ж)</div><div class="t">60 мин</div><div class="p">4 000</div></div>
+    <div class="row"><div class="n">Вредные привычки</div><div class="t">60 мин</div><div class="p">5 000</div></div>
+    <div class="row"><div class="n">Финансовые вопросы и бизнес</div><div class="t">60 мин</div><div class="p">4 000</div></div>
+  </div>
+
+  <div class="sec" style="margin-top:10mm"><div class="no">02</div><div><div class="k">Сопровождение на длинной дистанции</div><h2><em>Наставничество</em></h2></div></div>
+  <div class="mhead"><span>Направление</span><span>1 месяц</span><span>3 месяца</span></div>
+  <div class="mt">
+    <div class="mrow"><div class="n">Семейные отношения</div><div class="c"><span class="p">37 000</span></div><div class="c"><span class="p">90 000</span></div></div>
+    <div class="mrow"><div class="n">Вредные привычки</div><div class="c"><span class="p">45 000</span></div><div class="c"><span class="p">110 000</span></div></div>
+    <div class="mrow"><div class="n">Сексуальное здоровье</div><div class="c"><span class="p">56 000</span></div><div class="c"><span class="p">130 000</span></div></div>
+    <div class="mrow"><div class="n">Финансовые вопросы</div>
+      <div class="c"><div class="tier"><small>эконом</small><span class="p">50 000</span></div><div class="tier"><small>глубже</small><span class="p">90 000</span></div></div>
+      <div class="c"><div class="tier"><small>эконом</small><span class="p">130 000</span></div><div class="tier"><small>глубже</small><span class="p">210 000</span></div></div></div>
+  </div>
+  <div class="rf"><span>Real Yoga</span><span>02</span></div>
+</section>
+
+<!-- ========== 02 premium + 03 yoga ========== -->
+<section class="page">
+  <div class="rh"><span>Центр йоги и аюрведы <b>Доктора Кальяра</b></span><span>Прайс 2.0</span></div>
+
+  <div class="premium">
+    <svg class="ring" viewBox="-100 -100 200 200"><g fill="none" stroke="#D9BE8C"><circle r="40" stroke-width="1"/><circle r="62" stroke-width=".7" stroke-dasharray="2 6"/><circle r="85" stroke-width="1"/></g></svg>
+    <div class="k">02 · Наставничество · 3–6 месяцев</div>
+    <h3>Наставничество <em>премиум-класса</em></h3>
+    <p>Личное глубокое сопровождение Доктора Кальяра. Формат и уровень погружения подбираются после знакомства.</p>
+    <div class="tiers">
+      <div><small>Уровень I</small><span class="p">350 000</span></div>
+      <div><small>Уровень II</small><span class="p">750 000</span></div>
+      <div><small>Уровень III</small><span class="p">1 200 000</span></div>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top:10mm"><div class="no">03</div><div><div class="k">Физические упражнения + медитация</div><h2>Занятия по <em>классической йоге</em></h2></div></div>
+
+  <div class="ycols">
+    <div class="ycard">
+      <div class="dur">Групповое · 45 минут</div><h3>Короткая практика</h3>
+      <div class="single"><span>Разовое занятие</span><span class="p">300</span></div>
+      <div class="sub"><div><b>Абонемент · 4 занятия</b><i>280 за занятие</i><span class="save">−20 за занятие</span></div><span class="p">1 120</span></div>
+      <div class="sub"><div><b>Абонемент · 8 занятий</b><i>250 за занятие</i><span class="save">−50 за занятие</span></div><span class="p">2 000</span></div>
+      <div class="sub best"><div><b>Абонемент · 12 занятий</b><i>220 за занятие</i><span class="save">−80 за занятие</span></div><span class="p">2 640</span></div>
+    </div>
+    <div class="ycard">
+      <div class="dur">Групповое · 90 минут</div><h3>Полная практика</h3>
+      <div class="single"><span>Разовое занятие</span><span class="p">500</span></div>
+      <div class="sub"><div><b>Абонемент · 4 занятия</b><i>470 за занятие</i><span class="save">−30 за занятие</span></div><span class="p">1 880</span></div>
+      <div class="sub"><div><b>Абонемент · 8 занятий</b><i>415 за занятие</i><span class="save">−85 за занятие</span></div><span class="p">3 320</span></div>
+      <div class="sub best"><div><b>Абонемент · 12 занятий</b><i>365 за занятие</i><span class="save">−135 за занятие</span></div><span class="p">4 380</span></div>
+    </div>
+  </div>
+
+  <div class="list yextra">
+    <div class="row"><div class="n">Индивидуальное занятие по йоге с Доктором Кальяром</div><div class="t">90 мин</div><div class="p">4 500</div></div>
+    <div class="row"><div class="n">Йога для беременных</div><div class="t">90 мин</div><div class="p">5 000</div></div>
+  </div>
+  <div class="rf"><span>Real Yoga</span><span>03</span></div>
+</section>
+
+<!-- ========== 04 massage ========== -->
+<section class="page">
+  <div class="rh"><span>Центр йоги и аюрведы <b>Доктора Кальяра</b></span><span>Прайс 2.0</span></div>
+  <div class="sec"><div class="no">04</div><div><div class="k">Тёплое масло и авторская методика</div><h2>Аюрведический <em>массаж</em></h2></div>
+    <div class="lead">В аюрведе масло подогревают и держат тёплым всю процедуру — температура считается частью метода.</div></div>
+  <div class="thead"><span>Услуга</span><span>Время</span><span>Цена</span></div>
+  <div class="list">
+    <div class="row"><div class="n">Энергетический масляный массаж (абхьянга) по авторской методике Доктора Кальяра<span class="d">Расслабляющий массаж всего тела тёплым маслом, включён массаж лица</span></div><div class="t">60 мин</div><div class="p">4 000</div></div>
+    <div class="row"><div class="n">Аюрведический масляный массаж для беременных</div><div class="t">60 мин</div><div class="p">4 000</div></div>
+    <div class="row"><div class="n">Аюрведический масляный массаж для снижения веса</div><div class="t">60 мин</div><div class="p">5 000</div></div>
+    <div class="row"><div class="n">Вишеш<span class="d">Интенсивный лимфодренажный массаж всего тела с тёплым кунжутным маслом и глубокой проработкой мышц и суставов</span></div><div class="t">от 60 мин</div><div class="p">5 000</div></div>
+    <div class="row"><div class="n">Аюрведический массаж лица</div><div class="t">30 мин</div><div class="p">950</div></div>
+    <div class="row"><div class="n">Падабхьянга<span class="d">Массаж стоп с тёплым маслом и проработкой активных точек</span></div><div class="t">30 мин</div><div class="p">1 500</div></div>
+    <div class="row"><div class="n">Широабхьянга<span class="d">Масляный массаж головы и воротниковой зоны — помогает расслабиться и снять напряжение</span></div><div class="t">30 мин</div><div class="p">1 700</div></div>
+    <div class="row"><div class="n">Комплексный аюрведический массаж лица и шеи</div><div class="t">30 мин</div><div class="p">1 800</div></div>
+    <div class="row"><div class="n">Массаж спины</div><div class="t">30 мин</div><div class="p">1 200</div></div>
+  </div>
+  <div class="rf"><span>Real Yoga</span><span>04</span></div>
+</section>
+
+<!-- ========== 05 panchakarma + 06 masks ========== -->
+<section class="page">
+  <div class="rh"><span>Центр йоги и аюрведы <b>Доктора Кальяра</b></span><span>Прайс 2.0</span></div>
+  <div class="sec"><div class="no">05</div><div><div class="k">Традиционные аюрведические процедуры</div><h2><em>Панчакарма</em></h2></div></div>
+  <div class="thead"><span>Процедура</span><span>Время</span><span>Цена</span></div>
+  <div class="list">
+    <div class="row"><div class="n">Нетра тарпана<span class="d">Процедура для глаз с тёплым топлёным маслом — глубокое расслабление</span></div><div class="t">30 мин</div><div class="p">2 000</div></div>
+    <div class="row"><div class="n">Карна пурана<span class="d">Процедура для ушей с тёплым маслом — покой и расслабление</span></div><div class="t">30 мин</div><div class="p">1 700</div></div>
+    <div class="row"><div class="n">Насья<span class="d">Закапывание в нос травяного масла</span></div><div class="t">10 мин</div><div class="p">1 200</div></div>
+    <div class="row"><div class="n">Широдхара, или «третий глаз»<span class="d">Тонкая струя тёплого масла льётся на лоб из специального сосуда — состояние глубокого расслабления</span></div><div class="t">30 мин</div><div class="p">5 700</div></div>
+    <div class="row"><div class="n">Убтан<span class="d">Массаж всего тела, кроме лица, с маслом и травяными порошками — мягкий скраб</span></div><div class="t">30 мин</div><div class="p">3 500</div></div>
+    <div class="row"><div class="n">Аюрведический комплекс «Детокс»<span class="d">Абхьянга + убтан</span></div><div class="t">от 1,5 ч</div><div class="p">6 700</div></div>
+    <div class="row"><div class="n">Аюрведическая программа «Детокс за 7 дней»<span class="d">Абхьянга + убтан + карна пурана + насья</span></div><div class="t">7 дней × 1,5 ч</div><div class="p">68 000</div></div>
+    <div class="row"><div class="n">Панчакарма — 1 день «Эксклюзив»<span class="d">Абхьянга, убтан, нетра тарпана, карна пурана, насья, широдхара</span></div><div class="t">3,5 ч</div><div class="p">17 500</div></div>
+  </div>
+
+  <div class="sec" style="margin-top:9mm"><div class="no">06</div><div><div class="k">Натуральные травяные составы</div><h2>Маски <em>для лица</em></h2></div></div>
+  <div class="list">
+    <div class="row"><div class="n">Маска для лица очищающая<span class="d">Натуральная травяная маска; состав подбирается индивидуально по типу и состоянию кожи</span></div><div class="t">30 мин</div><div class="p">1 200</div></div>
+    <div class="row"><div class="n">Маска для лица очищающая + массаж лица</div><div class="t">50 мин</div><div class="p">1 900</div></div>
+  </div>
+  <div class="rf"><span>Real Yoga</span><span>05</span></div>
+</section>
+
+<!-- ========== 07 courses ========== -->
+<section class="page">
+  <div class="rh"><span>Центр йоги и аюрведы <b>Доктора Кальяра</b></span><span>Прайс 2.0</span></div>
+  <div class="sec"><div class="no">07</div><div><div class="k">Обучение у Доктора Кальяра</div><h2>Экспресс-<em>курсы</em></h2></div></div>
+  <div class="thead"><span>Курс</span><span>Обучение</span><span>Цена</span></div>
+  <div class="list">
+    <div class="row"><div class="n">Аюрведический масляный массаж по авторской методике Доктора Кальяра</div><div class="t">7 дней</div><div class="p">120 000</div></div>
+    <div class="row"><div class="n">Медитация</div><div class="t">7 дней</div><div class="p">60 000</div></div>
+    <div class="row"><div class="n">Инструктор по пранаяме</div><div class="t">7 дней</div><div class="p">60 000</div></div>
+    <div class="row"><div class="n">Инструктор по йоге<span class="d">Три раза в неделю</span></div><div class="t">1 месяц</div><div class="p">120 000</div></div>
+    <div class="row"><div class="n">Аюрведа как путь понимания жизни, здоровья и искусства исцеления<span class="d">Онлайн-курс</span></div><div class="t">онлайн</div><div class="p">120 000</div></div>
+    <div class="row"><div class="n">Правильное питание<span class="d">Онлайн-курс</span></div><div class="t">онлайн</div><div class="p">60 000</div></div>
+  </div>
+
+  <div class="sec" style="margin-top:12mm"><div class="no">✦</div><div><div class="k">Как записаться</div><h2>Запись и <em>контакты</em></h2></div></div>
+  <div class="contact">
+    <div><small>WhatsApp · запись</small><span>+66 65 903 5164</span></div>
+    <div><small>Instagram</small><span>@drkalyar.retreats</span></div>
+  </div>
+  <div class="note"><b>Важно.</b> Аюрведические процедуры и консультации основаны на традиционной практике и не заменяют медицинскую помощь. При хронических заболеваниях, беременности или приёме лекарств сообщите об этом заранее — программа подбирается индивидуально.</div>
+  <div class="rf"><span>Real Yoga</span><span>06</span></div>
+</section>
+
+</body></html>
